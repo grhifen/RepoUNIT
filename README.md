@@ -30,7 +30,7 @@ npm run dev
 ```
 
 Após isso, digite http://localhost:3000/ no seu browser.
-Para parar o hosting, simplesmente aperte Ctrl+C no seu CMD/Terminal/Bash
+Para parar o hosting, simplesmente aperte Ctrl+C no seu CMD/Terminal/Bash.
 
 Hosting pela Vercel comecará quando o projeto estiver finalizado!
 
