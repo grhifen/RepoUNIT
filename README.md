@@ -6,6 +6,9 @@ Squad 40 UNIT Project
 This repo is for a university student project done at UNIT under the company ZenixCode, it's a student social media website.
 </h3>
 
+
+
+
 ## Nota para os membros do grupo e mentor:
 
 Antes de mexer no código, instale as dependências com o seguinte em seu CMD ou terminal:
