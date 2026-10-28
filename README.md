@@ -9,10 +9,11 @@ This repo is for a university student project done at UNIT under the company Zen
 
 
 
-## Nota para os membros do grupo e mentor:
+### Nota para os membros do grupo e mentor:
 
 Antes de mexer no código, instale as dependências com o seguinte em seu CMD ou terminal:
-(Certifique que está no local do seu arquivo digitando cd (caminhodeficheiro)
+
+(Certifique-se que está digitando o comando no local do seu arquivo do repositório digitando cd (caminhodeficheiro))
 
 ```bash
 npm i
@@ -36,3 +37,7 @@ Hosting pela Vercel comecará quando o projeto estiver finalizado!
 ## Onde adiciono minha página?
 
 Vá em app, e lá estarão os arquivos das páginas para que você coloque seu page.tsx ou layout.tsx.
+
+## Como baixo esse código?
+
+Simplesmente clique no botão verde dizendo <>Code lá em cima e clique em download zip ou clone-o em seu bash.
