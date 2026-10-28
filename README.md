@@ -6,22 +6,30 @@ Squad 40 UNIT Project
 This repo is for a university student project done at UNIT under the company ZenixCode, it's a student social media website.
 </h3>
 
-## Getting Started
+## Nota para os membros do grupo e mentor:
 
-First, run the development server:
+Antes de mexer no código, instale as dependências com o seguinte em seu CMD ou terminal:
+(Certifique que está no local do seu arquivo digitando cd (caminhodeficheiro)
+
+```bash
+npm i
+# ou
+pnpm i
+```
+
+(Obs: Para usar o NPM, instale o Node na sua máquina, seja por Docker ou Chocolatey/Brew)
+
+Para visualizar o resultado do código em host local, digite o seguinte no local do seu arquivo:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Após isso, digite http://localhost:3000/ no seu browser.
+Para parar o hosting, simplesmente aperte Ctrl+C no seu CMD/Terminal/Bash
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Hosting pela Vercel comecará quando o projeto estiver finalizado!
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Onde adiciono minha página?
+
+Vá em app, e lá estarão os arquivos das páginas para que você coloque seu page.tsx ou layout.tsx.
