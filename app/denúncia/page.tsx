@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import setaretorno from "../images/setaretorno.png";
+import setaretorno from "./assets/setaretorno.png";
 import Aviso from "@/componente/aviso";
 import { useState } from "react";
 import "./denuncias.css"
