@@ -1,7 +1,11 @@
 :root {
   --bg-dark: oklch( 1 0 20);
   --bg: oklch( 0.85 0 20);
-  --bg-light: oklch( 0.90 0 20);
+  --bg-post: oklch(55% 0.16 142);
+  --bg-perfil: oklch(50% 0.16 142);
+  --bg-botao: oklch(55% 0.16 142);
+  --bg-botao-light: oklch(60% 0.20 142);
+  
 }
 html {
   color: white;
@@ -11,11 +15,11 @@ html {
 .butaobase {
   border: none;
   color: white;
-  background-color: var(--bg);
+  background-color: var(--bg-botao);
 }
 
 .butaobase:hover {
-  background-color: var(--bg-light);
+  background-color: var(--bg-botao-light);
   transform: translatey(-1);
   transition: background 0.2s;
   cursor: pointer;
@@ -88,7 +92,7 @@ main {
 }
 #perfil {
   display: flex;
-  background-color: green;
+  background-color: var(--bg-perfil);
   align-items: center;
   justify-content: space-evenly;
   gap: 30px;
