@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import setaretorno from "./assets/setaretorno.png";
-import Aviso from "@/componente/aviso";
 import { useState } from "react";
 import "./denuncias.css"
+import Aviso from "./(componentes)/aviso";
 
 const TeladeDenuncias = () => {
   const [ ativado, setAtivado ] = useState<number>(-1)
