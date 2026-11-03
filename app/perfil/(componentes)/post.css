@@ -1,0 +1,20 @@
+:root{
+    --color-text: white;
+
+}
+
+#post {
+    width: 300px;
+    height: 400px;
+    border: 2px solid oklch(80% 0.02 271.152);
+    border-radius: 10px;
+    background-color: var(--bg);
+    color: white;
+    flex: 0 1 auto
+}
+
+#post:hover {
+    background-color: var(--bg-light);
+    transition: background 0.2s;
+    cursor: pointer;
+}
