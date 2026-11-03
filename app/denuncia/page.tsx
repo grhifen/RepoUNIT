@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import setaretorno from "./assets/setaretorno.png";
-import Aviso from "@/componente/aviso";
 import { useState } from "react";
 import "./denuncias.css"
 
@@ -27,7 +26,7 @@ const TeladeDenuncias = () => {
 
   const notificar = async () => {
     setAlerta(true)
-    await sleep(2000)
+    await sleep(1000)
     setAlerta(false)
     console.log(texto, ativado)
     setTexto("")
@@ -60,7 +59,7 @@ const TeladeDenuncias = () => {
         <div className="botaoenviar" onClick={notificar}>Enviar</div>
       </div>
      </div>
-     {!alerta || <Aviso />}
+     {!alerta || <div className="aviso">Sua denuncia foi registrada</div>}
     </>
   )
 }

@@ -28,7 +28,7 @@ export default function Home() {
             </div>
         </div>
         <div class="login-image">
-          <img src="assets/img 1.jpeg" alt="Fachada da Instituição"/>
+          <img src="public/assets/img 1.jpeg" alt="Fachada da Instituição"/>
         </div>
     </div>
 </body>
