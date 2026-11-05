@@ -9,7 +9,9 @@ import {
   type FormEvent,
 } from "react";
 
-interface Team {
+import { useRouter } from "next/navigation";
+
+interface Conversation {
   TeamId: number;
   TeamName: string;
 }
@@ -29,20 +31,12 @@ const currentUser = {
   username: "Adryel",
 };
 
-// Conversas disponíveis
-const initialTeams: Team[] = [
-  { TeamId: 1, TeamName: "Equipe de Desenvolvimento" },
-  { TeamId: 2, TeamName: "Equipe de Design" },
-  { TeamId: 3, TeamName: "Equipe Geral" },
-];
-
 export default function ChatPage() {
-  // Conversas
-  const [teams] = useState<Team[]>(initialTeams);
+  const router = useRouter();
 
-  const [selectedTeam, setSelectedTeam] = useState<Team | null>(
-    null
-  );
+  // Conversa selecionada
+  const [selectedTeam, setSelectedTeam] =
+    useState<Conversation | null>(null);
 
   // Mensagens
   const [messages, setMessages] = useState<Message[]>([]);
@@ -51,66 +45,58 @@ export default function ChatPage() {
   const [message, setMessage] = useState("");
 
   // Imagens
-  const [selectedFile, setSelectedFile] = useState<File | null>(
-    null
-  );
-
-  const [previewUrl, setPreviewUrl] = useState<string | null>(
-    null
-  );
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   // Referências
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  // Liberar URLs temporárias ao sair da página
+  // Recuperar conversa recebida pela URL
   useEffect(() => {
-    return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-      }
+    const params = new URLSearchParams(window.location.search);
 
-      messages.forEach((msg) => {
-        if (msg.fileUrl?.startsWith("blob:")) {
-          URL.revokeObjectURL(msg.fileUrl);
-        }
+    const conversationId = Number(params.get("conversationId"));
+    const conversationName = params.get("name");
+
+    if (
+      conversationId &&
+      Number.isFinite(conversationId) &&
+      conversationName
+    ) {
+      setSelectedTeam({
+        TeamId: conversationId,
+        TeamName: conversationName,
       });
-    };
+    }
   }, []);
 
-  // Mensagens da conversa selecionada
+  // Filtrar mensagens da conversa atual
   const filteredMessages = messages.filter(
     (msg) => msg.teamId === selectedTeam?.TeamId
   );
 
-  // Scroll automático
-  const scrollToBottom = () => {
+  // Rolagem automática
+  useEffect(() => {
     bottomRef.current?.scrollIntoView({
       behavior: "smooth",
     });
-  };
-
-  useEffect(() => {
-    scrollToBottom();
   }, [messages, selectedTeam]);
 
-  // Selecionar equipe
-  const handleSelectTeam = (team: Team) => {
-    setSelectedTeam(team);
-    setMessage("");
-    clearFile();
+  // Voltar para contatos
+  const handleBack = () => {
+    router.push("/contatos");
   };
 
   // Selecionar imagem
-  const handleFileSelect = (
-    e: ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleFileSelect = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
 
     if (!file) return;
 
     if (!file.type.startsWith("image/")) {
       alert("Selecione uma imagem válida.");
+      e.target.value = "";
       return;
     }
 
@@ -124,7 +110,7 @@ export default function ChatPage() {
     setPreviewUrl(url);
   };
 
-  // Limpar imagem selecionada
+  // Remover imagem selecionada
   const clearFile = () => {
     if (previewUrl) {
       URL.revokeObjectURL(previewUrl);
@@ -139,16 +125,12 @@ export default function ChatPage() {
   };
 
   // Digitação
-  const handleTypingInput = (
-    e: ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleTypingInput = (e: ChangeEvent<HTMLInputElement>) => {
     setMessage(e.target.value);
   };
 
   // Enviar mensagem
-  const handleSubmit = (
-    e: FormEvent<HTMLFormElement>
-  ) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!selectedTeam) return;
@@ -168,13 +150,11 @@ export default function ChatPage() {
       }),
     };
 
-    // Adicionar mensagem à conversa
     setMessages((prevMessages) => [
       ...prevMessages,
       newMessage,
     ]);
 
-    // Limpar campos
     setMessage("");
     setSelectedFile(null);
     setPreviewUrl(null);
@@ -184,54 +164,37 @@ export default function ChatPage() {
     }
   };
 
-  // Renderização
   return (
     <div id="chat-page-wrapper">
       <div className="chat-container">
 
-        {/* BARRA LATERAL */}
-        <aside className="chat-sidebar">
-
-          <div className="sidebar-header">
-            <h2>Seus Chats</h2>
-          </div>
-
-          <div className="chat-list">
-            {teams.map((team) => (
-              <div
-                key={team.TeamId}
-                className={`chat-list-item ${
-                  selectedTeam?.TeamId === team.TeamId
-                    ? "active"
-                    : ""
-                }`}
-                onClick={() => handleSelectTeam(team)}
-              >
-                <div className="chat-item-info">
-                  <span className="chat-item-name">
-                    {team.TeamName}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </aside>
-
-        {/* JANELA DO CHAT */}
         <main className="chat-window">
 
-          {!selectedTeam ? (
-            <div className="no-chat-selected">
-              Selecione um chat na barra lateral →
-            </div>
-          ) : (
-            <>
+          {/* CABEÇALHO */}
+          <header className="chat-header">
 
-              {/* CABEÇALHO */}
-              <div className="chat-header">
-                <h3>{selectedTeam.TeamName}</h3>
-              </div>
+            <button
+              type="button"
+              className="back-contacts-btn"
+              onClick={handleBack}
+            >
+              ← Voltar aos contatos
+            </button>
+
+            <div className="chat-header-info">
+              <h3>
+                {selectedTeam?.TeamName || "Conversa"}
+              </h3>
+
+              <span>
+                {selectedTeam ? "Conversa privada" : ""}
+              </span>
+            </div>
+
+          </header>
+
+          {selectedTeam ? (
+            <>
 
               {/* LISTA DE MENSAGENS */}
               <div className="message-list">
@@ -242,7 +205,6 @@ export default function ChatPage() {
                   </div>
                 ) : (
                   filteredMessages.map((msg) => {
-
                     const isSent =
                       msg.userId === currentUser.userId;
 
@@ -260,38 +222,22 @@ export default function ChatPage() {
                           </span>
                         )}
 
-                        {/* IMAGEM */}
                         {msg.fileUrl && (
                           <div className="message-image-container">
                             <img
                               src={msg.fileUrl}
                               className="chat-image"
                               alt="Imagem enviada"
-                              style={{
-                                maxWidth: "100%",
-                                borderRadius: "8px",
-                                display: "block",
-                              }}
                             />
                           </div>
                         )}
 
-                        {/* TEXTO */}
                         {msg.message && (
-                          <span
-                            className="message-text"
-                            style={{
-                              display: "block",
-                              marginTop: msg.fileUrl
-                                ? "5px"
-                                : "0",
-                            }}
-                          >
+                          <span className="message-text">
                             {msg.message}
                           </span>
                         )}
 
-                        {/* HORÁRIO */}
                         <span className="message-timestamp">
                           {msg.timestamp}
                         </span>
@@ -301,51 +247,29 @@ export default function ChatPage() {
                   })
                 )}
 
-                <div ref={bottomRef}></div>
+                <div ref={bottomRef} />
 
               </div>
 
               {/* PRÉ-VISUALIZAÇÃO DA IMAGEM */}
               {previewUrl && (
-                <div
-                  className="image-preview-container"
-                  style={{
-                    padding: "10px",
-                    background: "rgba(0,0,0,0.1)",
-                    display: "flex",
-                  }}
-                >
-                  <div style={{ position: "relative" }}>
+                <div className="image-preview-container">
 
+                  <div className="image-preview-content">
                     <img
                       src={previewUrl}
-                      alt="Preview"
-                      style={{
-                        height: "80px",
-                        borderRadius: "5px",
-                      }}
+                      alt="Pré-visualização da imagem"
                     />
 
                     <button
                       type="button"
                       onClick={clearFile}
-                      style={{
-                        position: "absolute",
-                        top: -5,
-                        right: -5,
-                        background: "red",
-                        color: "white",
-                        borderRadius: "50%",
-                        border: "none",
-                        cursor: "pointer",
-                        width: "20px",
-                        height: "20px",
-                      }}
+                      className="remove-preview-btn"
                     >
-                      X
+                      ×
                     </button>
-
                   </div>
+
                 </div>
               )}
 
@@ -362,14 +286,10 @@ export default function ChatPage() {
                   onChange={handleTypingInput}
                 />
 
-                {/* SELECIONAR IMAGEM */}
                 <label
                   htmlFor="file-upload"
                   className="file-upload-btn"
-                  style={{
-                    cursor: "pointer",
-                    margin: "0 10px",
-                  }}
+                  title="Anexar imagem"
                 >
                   📷
                 </label>
@@ -383,12 +303,9 @@ export default function ChatPage() {
                   style={{ display: "none" }}
                 />
 
-                {/* BOTÃO ENVIAR */}
                 <button
                   type="submit"
-                  disabled={
-                    !message.trim() && !selectedFile
-                  }
+                  disabled={!message.trim() && !selectedFile}
                 >
                   Enviar
                 </button>
@@ -396,6 +313,10 @@ export default function ChatPage() {
               </form>
 
             </>
+          ) : (
+            <div className="no-chat-selected">
+              Selecione uma conversa na página de contatos.
+            </div>
           )}
 
         </main>
