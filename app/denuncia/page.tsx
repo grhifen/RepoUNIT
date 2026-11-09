@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import setaretorno from "./assets/setaretorno.png";
 import { useState } from "react";
 import "./denuncias.css"
 
@@ -35,7 +34,7 @@ const TeladeDenuncias = () => {
   return(
     <>
      <div className="containercompleto">
-      <Image src={setaretorno} alt="Icone de retorno para a página anterior" className="imagememsi" />
+      <Image src="/assets/setaretorno.png" alt="Icone de retorno para a página anterior" className="imagememsi" width={512} height={512}/>
       <div className="containersuperior">
         <div className="textoprincipal">Denunciar a mensagem de “Pessoa fictícia” por...</div>
       </div>
