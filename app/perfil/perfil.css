@@ -1,5 +1,5 @@
 :root {
-  --bg-dark: oklch( 1 0 20);
+  --bg-dark: oklch( 0.95 0.001 20);
   --bg: oklch( 0.85 0 20);
   --bg-post: oklch(55% 0.16 142);
   --bg-perfil: oklch(50% 0.16 142);
@@ -7,9 +7,20 @@
   --bg-botao-light: oklch(60% 0.20 142);
   
 }
-html {
+body {
   color: white;
   background-color: var(--bg-dark);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+main img {
+  user-select: none;
 }
 
 .butaobase {
@@ -28,12 +39,6 @@ html {
 .butaobase:active {
   transform: translatey(1);
   
-}
-main {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 100%;
 }
 
 #superior{

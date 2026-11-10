@@ -9,15 +9,32 @@
     display: grid;
     grid-template-rows: 1fr 1fr;
     
-    border: 2px solid oklch(80% 0.02 271.152);
-    border-radius: 10px;
-    background-color: var(--bg-post);
+    
     color: white;
-    flex: 0 1 auto
+    flex: 0 1 auto;
 }
 
+#post > img {
+    width: inherit;
+    height: inherit;
+}
+
+
 #post:hover {
-    background-color: var(--bg-botao-light);
-    transition: background 0.2s;
     cursor: pointer;
+}
+
+
+
+#postExpandido {
+    width: 800px;
+    height: 400px;
+    align-self: center;
+    justify-self: center;
+}
+
+#descricao{
+    resize: none;
+    height: auto;
+    
 }

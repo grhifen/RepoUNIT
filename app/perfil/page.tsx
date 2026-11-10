@@ -2,12 +2,14 @@
 import Image from "next/image";
 import "./perfil.css"
 import Post from "./(componentes)/post"
-import { useRef, useState } from "react";
+import AdicionarPost from "./(componentes)/adicionarpost"
+
+import { useRef, useState} from "react";
 
 
 interface post {
   id: number;
-  imagem: string;
+  imagem: string[];
   curtidas: number;
   descricao: string;
   authorID: number;
@@ -15,50 +17,46 @@ interface post {
 
 }
 
-const posts_exemplo: post[] = [{ id: 1, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
-{ id: 1, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
-{ id: 1, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" }
+const posts_exemplo: post[] = [{ id: 1, imagem: ["/Perfil/gostar Preenchido.png"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
+{ id: 2, imagem: ["/Perfil/Babon.png"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
+{ id: 3, imagem: ["/null"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" }
 ];
 
-function adicionarPost(post: post, setposts: Function): void {
-  setposts(...posts_exemplo, post);
-}
+
+
+
+
 
 export default function Perfil() {
-  const adicionarREF = useRef(null);
-  const [posts, setposts] = useState(posts_exemplo);
+  const adicionarREF = useRef<HTMLTextAreaElement>(null);
+  const [posts, setposts] = useState<post[]>(posts_exemplo);
+
+  const adicionarPost = (post: post): void => {
+  setposts(...posts, post);
+}
 
   return (
     <main>
       <section id="superior">
         <div id="perfil">
-          <Image src="/perfil de exemplo.png" alt="foto de perfil" width="100" height="100" />
+          <Image src="/Perfil/image.png" alt="foto de perfil" width="100" height="100" />
           <p>Aluno: Vitor Leal 1</p>
         </div>
         <button className="butaobase" id="editar">Editar perfil</button>
         <div id="descricao">
           <p>descrição</p>
         </div>
-        <button className="butaobase" id="adicionar" onClick={() => { adicionarREF.current.showModal() }}>+</button>
-        <dialog id="adicionarPopUp" ref={adicionarREF}>
-
-          <label htmlFor="descricao">descrição: </label>
-          <input type="text" id="descricao" name="descricao"/>
-          <label htmlFor=""></label>
-
-        </dialog>
+        <button className="butaobase" id="adicionar" onClick={ () => {adicionarREF.current?.showModal()}}>+</button>
+        <AdicionarPost posts_exemplo={posts_exemplo} ref={adicionarREF}></AdicionarPost>
       </section>
       <hr id="linhaseparatoria" />
       <section id="inferior">
-
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
+        {posts.map((elemento) => {return <Post key={elemento.id} post={elemento}/>})}
       </section>
+      
     </main>
   );
 }
+
+
+
