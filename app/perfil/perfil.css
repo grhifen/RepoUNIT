@@ -12,6 +12,17 @@ html {
   background-color: var(--bg-dark);
 }
 
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+main img {
+  user-select: none;
+}
+
 .butaobase {
   border: none;
   color: white;
@@ -28,12 +39,6 @@ html {
 .butaobase:active {
   transform: translatey(1);
   
-}
-main {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 100%;
 }
 
 #superior{

@@ -2,12 +2,14 @@
 import Image from "next/image";
 import "./perfil.css"
 import Post from "./(componentes)/post"
-import { useRef, useState } from "react";
+import AdicionarPost from "./(componentes)/adicionarpost"
+
+import { useRef, useState} from "react";
 
 
 interface post {
   id: number;
-  imagem: string;
+  imagem: string | string[];
   curtidas: number;
   descricao: string;
   authorID: number;
@@ -16,17 +18,22 @@ interface post {
 }
 
 const posts_exemplo: post[] = [{ id: 1, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
-{ id: 1, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
-{ id: 1, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" }
+{ id: 2, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
+{ id: 3, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" }
 ];
 
 function adicionarPost(post: post, setposts: Function): void {
-  setposts(...posts_exemplo, post);
+  setposts(...posts, post);
 }
 
+
+
+
 export default function Perfil() {
-  const adicionarREF = useRef(null);
-  const [posts, setposts] = useState(posts_exemplo);
+  const adicionarREF = useRef<HTMLTextAreaElement>(null);
+  const [posts, setposts] = useState<post[]>(posts_exemplo);
+
+  
 
   return (
     <main>
@@ -39,14 +46,8 @@ export default function Perfil() {
         <div id="descricao">
           <p>descrição</p>
         </div>
-        <button className="butaobase" id="adicionar" onClick={() => { adicionarREF.current.showModal() }}>+</button>
-        <dialog id="adicionarPopUp" ref={adicionarREF}>
-
-          <label htmlFor="descricao">descrição: </label>
-          <input type="text" id="descricao" name="descricao"/>
-          <label htmlFor=""></label>
-
-        </dialog>
+        <button className="butaobase" id="adicionar" onClick={ () => {adicionarREF.current?.showModal()}}>+</button>
+        <AdicionarPost posts_exemplo={posts_exemplo} ref={adicionarREF}></AdicionarPost>
       </section>
       <hr id="linhaseparatoria" />
       <section id="inferior">
@@ -59,6 +60,10 @@ export default function Perfil() {
         <Post></Post>
         <Post></Post>
       </section>
+      
     </main>
   );
 }
+
+
+

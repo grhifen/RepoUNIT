@@ -8,16 +8,11 @@
     height: 400px;
     display: grid;
     grid-template-rows: 1fr 1fr;
-    
-    border: 2px solid oklch(80% 0.02 271.152);
-    border-radius: 10px;
-    background-color: var(--bg-post);
+    background-color: oklch(51.976% 0.17685 142.511);
     color: white;
-    flex: 0 1 auto
+    flex: 0 1 auto;
 }
 
 #post:hover {
-    background-color: var(--bg-botao-light);
-    transition: background 0.2s;
     cursor: pointer;
 }

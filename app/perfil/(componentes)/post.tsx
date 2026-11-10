@@ -14,16 +14,11 @@ interface post{
 
 
 
-export default function Post(post : post, setposts: Function){
+export default function Post(post : post){
 
     return (
         <div id="post">
             <Image src="/null" width="100" height="100" alt="nada" />
-            <p>0</p>
-            <Image src="/../public/contorno-em-forma-de-coracao.png" width="10" height="10" alt="nada"/>
-            <p></p>
-            <Image src="/null" width="10" height="10" alt="nada"/>
-
         </div>
     );
 }
