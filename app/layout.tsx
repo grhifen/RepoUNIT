@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rede Social CEPI",
-  description: "Para o colégio CEPI",
+  title: "Social Media for CEPI",
+  description: "Student social media website for the brazilian primary school CEPI",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

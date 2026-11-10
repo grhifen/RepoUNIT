@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Hex Codes das Cores do colégio CEPI:
+#048133
+#74ad7a
+#89c334
+#3c57a9 
+*/
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
