@@ -55,7 +55,7 @@ export default function ChatPage() {
   // Recuperar conversa recebida pela URL
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-
+    
     const conversationId = Number(params.get("conversationId"));
     const conversationName = params.get("name");
 
@@ -164,6 +164,15 @@ export default function ChatPage() {
     }
   };
 
+  // Denunciar mensagem recebida
+  const reportMessage = (keymessage: React.MouseEvent<HTMLDivElement>) => {
+    const params = new URLSearchParams(window.location.search);
+    const keymessagevalue = keymessage.currentTarget.classList.value
+    if (keymessagevalue == "message-bubble received"){
+      router.push(`/denuncia?reportedname=${params.get("name")?.replace(" ", "+")}`)
+    }
+  }
+
   return (
     <div id="chat-page-wrapper">
       <div className="chat-container">
@@ -214,6 +223,7 @@ export default function ChatPage() {
                         className={`message-bubble ${
                           isSent ? "sent" : "received"
                         }`}
+                        onClick={reportMessage}
                       >
 
                         {!isSent && (
