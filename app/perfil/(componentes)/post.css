@@ -8,11 +8,33 @@
     height: 400px;
     display: grid;
     grid-template-rows: 1fr 1fr;
-    background-color: oklch(51.976% 0.17685 142.511);
+    
+    
     color: white;
     flex: 0 1 auto;
 }
 
+#post > img {
+    width: inherit;
+    height: inherit;
+}
+
+
 #post:hover {
     cursor: pointer;
+}
+
+
+
+#postExpandido {
+    width: 800px;
+    height: 400px;
+    align-self: center;
+    justify-self: center;
+}
+
+#descricao{
+    resize: none;
+    height: auto;
+    
 }

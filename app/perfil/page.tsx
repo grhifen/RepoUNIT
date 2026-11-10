@@ -9,7 +9,7 @@ import { useRef, useState} from "react";
 
 interface post {
   id: number;
-  imagem: string | string[];
+  imagem: string[];
   curtidas: number;
   descricao: string;
   authorID: number;
@@ -17,14 +17,12 @@ interface post {
 
 }
 
-const posts_exemplo: post[] = [{ id: 1, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
-{ id: 2, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
-{ id: 3, imagem: "/null", curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" }
+const posts_exemplo: post[] = [{ id: 1, imagem: ["/Perfil/gostar Preenchido.png"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
+{ id: 2, imagem: ["/Perfil/Babon.png"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
+{ id: 3, imagem: ["/null"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" }
 ];
 
-function adicionarPost(post: post, setposts: Function): void {
-  setposts(...posts, post);
-}
+
 
 
 
@@ -33,13 +31,15 @@ export default function Perfil() {
   const adicionarREF = useRef<HTMLTextAreaElement>(null);
   const [posts, setposts] = useState<post[]>(posts_exemplo);
 
-  
+  const adicionarPost = (post: post): void => {
+  setposts(...posts, post);
+}
 
   return (
     <main>
       <section id="superior">
         <div id="perfil">
-          <Image src="/perfil de exemplo.png" alt="foto de perfil" width="100" height="100" />
+          <Image src="/Perfil/image.png" alt="foto de perfil" width="100" height="100" />
           <p>Aluno: Vitor Leal 1</p>
         </div>
         <button className="butaobase" id="editar">Editar perfil</button>
@@ -51,14 +51,7 @@ export default function Perfil() {
       </section>
       <hr id="linhaseparatoria" />
       <section id="inferior">
-
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
-        <Post></Post>
+        {posts.map((elemento) => {return <Post key={elemento.id} post={elemento}/>})}
       </section>
       
     </main>

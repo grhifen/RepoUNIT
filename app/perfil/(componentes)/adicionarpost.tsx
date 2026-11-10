@@ -7,28 +7,36 @@ export default function AdicionarPost({ posts_exemplo, ref }: { posts_exemplo: p
 
   const descricaoREF = useRef(null);
   const [imagesURL, setimagesURL] = useState<string[] | null>(null);
-
-  const handleFileSelect = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
+  
+  const handleFileSelect = (event: ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
 
     if (!files) return;
 
+    
     let url: string[] = [];
     let count = 0;
     for (const file of files) {
+
+      if (! file.type.startsWith("image/")) {
+        alert("coloque apenas imagens");
+        return;
+      }
+
       url[count] = URL.createObjectURL(file);
       count += 1;
     };
+
     setimagesURL(url);
-    url.forEach((el) => {console.log(el)});
+    url.forEach((elemento) => {console.log(elemento)});
   };
 
   const autoresizing = () => {
-    const el = descricaoREF.current;
-    if (!el) return;
+    const textarea = descricaoREF.current;
+    if (!textarea) return;
 
-    el.style.height = "auto";
-    el.style.height = `${el!.scrollHeight}px`;
+    textarea.style.height = "auto";
+    textarea.style.height = `${textarea!.scrollHeight}px`;
   };
 
   return (

@@ -1,5 +1,5 @@
 :root {
-  --bg-dark: oklch( 1 0 20);
+  --bg-dark: oklch( 0.95 0.001 20);
   --bg: oklch( 0.85 0 20);
   --bg-post: oklch(55% 0.16 142);
   --bg-perfil: oklch(50% 0.16 142);
@@ -7,7 +7,7 @@
   --bg-botao-light: oklch(60% 0.20 142);
   
 }
-html {
+body {
   color: white;
   background-color: var(--bg-dark);
 }
