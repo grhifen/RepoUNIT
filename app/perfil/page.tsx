@@ -9,7 +9,7 @@ import { useRef, useState} from "react";
 
 interface post {
   id: number;
-  imagem: string[];
+  imagens: string[];
   curtidas: number;
   descricao: string;
   authorID: number;
@@ -17,9 +17,9 @@ interface post {
 
 }
 
-const posts_exemplo: post[] = [{ id: 1, imagem: ["/Perfil/gostar Preenchido.png"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
-{ id: 2, imagem: ["/Perfil/Babon.png"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
-{ id: 3, imagem: ["/null"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" }
+const posts_exemplo: post[] = [{ id: 1, imagens: ["/null"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
+{ id: 2, imagens: ["/null"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" },
+{ id: 3, imagens: ["/null"], curtidas: 0, descricao: "vazio", authorID: 1, author: "vitor" }
 ];
 
 
@@ -42,12 +42,11 @@ export default function Perfil() {
           <Image src="/Perfil/image.png" alt="foto de perfil" width="100" height="100" />
           <p>Aluno: Vitor Leal 1</p>
         </div>
-        <button className="butaobase" id="editar">Editar perfil</button>
         <div id="descricao">
           <p>descrição</p>
         </div>
-        <button className="butaobase" id="adicionar" onClick={ () => {adicionarREF.current?.showModal()}}>+</button>
-        <AdicionarPost posts_exemplo={posts_exemplo} ref={adicionarREF}></AdicionarPost>
+
+        <button className="butaobase" id="editar">Editar perfil</button>
       </section>
       <hr id="linhaseparatoria" />
       <section id="inferior">

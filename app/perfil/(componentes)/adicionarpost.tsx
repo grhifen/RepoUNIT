@@ -52,7 +52,7 @@ export default function AdicionarPost({ posts_exemplo, ref }: { posts_exemplo: p
         </div>
         <div id="ladoDireito">
           <label htmlFor="descricao">descrição: </label>
-          <textarea id="descricao" ref={descricaoREF} onChange={autoresizing} />
+          <textarea id="adicionar-descricao" ref={descricaoREF} onChange={autoresizing} />
           <label htmlFor="arquivo">arquivo: </label>
           <input type="file" id="arquivo" name="arquivo" onChange={handleFileSelect} style={{ display: "none" }} multiple/>
         </div>
