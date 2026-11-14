@@ -13,18 +13,24 @@ export default function Home() {
             </div>
             
             <div class="profile-buttons">
+		<a href="/homepage">
                 <button class="profile-btn">
                     <span class="icon">👤</span>
                     <span>Sou Aluno</span>
                 </button>
+		</a>
+		<a href="/homepage">
                 <button class="profile-btn">
                     <span class="icon">👥</span>
                     <span>Sou Responsável</span>
                 </button>
+		</a>
+		<a href="/homepage">
                 <button class="profile-btn">
                     <span class="icon">👔</span>
                     <span>Sou Funcionário</span>
                 </button>
+		</a>
             </div>
         </div>
         <div class="login-image">

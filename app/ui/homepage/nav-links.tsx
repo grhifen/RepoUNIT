@@ -7,7 +7,7 @@ import { UserIcon } from '@heroicons/react/24/outline';
 const links = [
   { name: 'Home', href: '/homepage', icon: HomeIcon },
   { name: 'Perfil', href: '/perfil', icon: UserIcon },
-  { name: 'Contatos', href: '/contatos', icon: ChatIcon },
+  { name: 'Contatos', href: '/contatos', icon: ChatBubbleLeftIcon },
   { name: 'Avisos', href: '/homepage', icon: BellIcon },
   { name: 'Minha Turma', href: '/homepage', icon: UserGroupIcon },
 ];
