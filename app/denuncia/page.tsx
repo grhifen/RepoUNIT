@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import setaretorno from "/setaretorno.png";
+//import setaretorno from "/setaretorno.png";
 import setaretorno from "@/public/assets/setaretorno.png";
 import { useSearchParams } from "next/navigation"
 import { useRouter } from "next/navigation"

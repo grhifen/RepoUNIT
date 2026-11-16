@@ -3,14 +3,22 @@
 }
 
 .contacts-page {
+  --page-background: #F4F7F9;
+  --surface: #FFFFFF;
+  --text: #1E293B;
+  --primary: #129B49;
+  --primary-soft: #DCFCE7;
+  --muted: #64748B;
+  --border: #E2E8F0;
+
   min-height: 100vh;
   padding: 40px 20px;
-  background: #f1f5f9;
+  background: var(--page-background);
   display: flex;
   justify-content: center;
   align-items: flex-start;
   font-family: Arial, Helvetica, sans-serif;
-  color: #1e293b;
+  color: var(--text);
 }
 
 .contacts-container {
@@ -18,9 +26,9 @@
   max-width: 900px;
   min-height: 650px;
   padding: 30px;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 14px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 5px 25px rgba(15, 23, 42, 0.07);
 }
 
 /* CABEÇALHO */
@@ -36,20 +44,20 @@
 .contacts-header h1 {
   margin: 0 0 8px;
   font-size: 26px;
-  color: #0f172a;
+  color: var(--text);
 }
 
 .contacts-header p {
   margin: 0;
-  color: #64748b;
+  color: var(--muted);
   font-size: 14px;
 }
 
 .contacts-total {
   padding: 8px 12px;
   border-radius: 20px;
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--primary-soft);
+  color: var(--primary);
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
@@ -64,14 +72,14 @@
   gap: 12px;
   padding: 0 15px;
   margin-bottom: 22px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #CBD5E1;
   border-radius: 9px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .search-icon {
   font-size: 25px;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .contacts-search input {
@@ -81,18 +89,18 @@
   border: none;
   outline: none;
   background: transparent;
-  color: #1e293b;
+  color: var(--text);
   font-size: 14px;
 }
 
 .contacts-search input::placeholder {
-  color: #94a3b8;
+  color: #94A3B8;
 }
 
 .clear-search {
   border: none;
   background: transparent;
-  color: #64748b;
+  color: var(--muted);
   font-size: 22px;
   cursor: pointer;
 }
@@ -103,7 +111,7 @@
   display: flex;
   gap: 10px;
   margin-bottom: 20px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border);
 }
 
 .filter-button {
@@ -111,7 +119,7 @@
   border: none;
   border-bottom: 3px solid transparent;
   background: transparent;
-  color: #64748b;
+  color: var(--muted);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -119,12 +127,12 @@
 }
 
 .filter-button:hover {
-  color: #2563eb;
+  color: var(--primary);
 }
 
 .filter-button.active {
-  color: #2563eb;
-  border-bottom-color: #2563eb;
+  color: var(--primary);
+  border-bottom-color: var(--primary);
 }
 
 /* LISTA DE CONTATOS */
@@ -142,15 +150,15 @@
   gap: 15px;
   padding: 15px;
   border: none;
-  border-bottom: 1px solid #e2e8f0;
-  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
   text-align: left;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .contact-item:hover {
-  background: #f8fafc;
+  background: var(--page-background);
 }
 
 .contact-avatar {
@@ -161,7 +169,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #ffffff;
+  color: var(--surface);
   font-size: 14px;
   font-weight: 700;
 }
@@ -173,27 +181,27 @@
 
 .contact-info h2 {
   margin: 0 0 6px;
-  color: #0f172a;
+  color: var(--text);
   font-size: 15px;
   font-weight: 600;
 }
 
 .contact-info p {
   margin: 0;
-  color: #64748b;
+  color: var(--muted);
   font-size: 12px;
 }
 
 .contact-type {
   padding: 6px 10px;
   border-radius: 20px;
-  background: #f1f5f9;
+  background: #F1F5F9;
   color: #475569;
   font-size: 11px;
 }
 
 .contact-arrow {
-  color: #94a3b8;
+  color: #94A3B8;
   font-size: 25px;
 }
 
@@ -202,7 +210,7 @@
 .contacts-empty {
   padding: 70px 20px;
   text-align: center;
-  color: #64748b;
+  color: var(--muted);
 }
 
 .contacts-empty span {
@@ -211,7 +219,7 @@
 
 .contacts-empty h2 {
   margin: 15px 0 8px;
-  color: #334155;
+  color: var(--text);
   font-size: 17px;
 }
 
