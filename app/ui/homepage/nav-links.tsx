@@ -21,7 +21,7 @@ export default function NavLinks() {
           <a
             key={link.name}
             href={link.href}
-            className="flex h-[48px] grow items-center justify-center gap-2 rounded-md outline-none outline-solid outline-gray-50/25 outline-inherit outline-1 bg-gray-50 p-3 text-sm font-medium hover:text-green-600 hover:text-green-600 text-black-100 md:flex-none md:justify-start md:p-2 md:px-3"
+            className="flex h-[48px] grow items-center justify-center gap-2 rounded-md outline-none outline-solid outline-gray-50/25 outline-inherit outline-1 bg-white-100 p-3 text-sm font-bold hover:text-green-600 hover:text-green-600 text-black-100 md:flex-none md:justify-start md:p-2 md:px-3"
           >
             <LinkIcon className="w-6" />
             <p className="hidden md:block">{link.name}</p>
