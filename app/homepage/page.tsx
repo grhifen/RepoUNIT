@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import "./homepage.css";
 
 type Post = {
@@ -52,28 +53,55 @@ export default function HomePage() {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [reason, setReason] = useState("");
+  const [reportDetails, setReportDetails] = useState("");
   const [group, setGroup] = useState("Comunidade CEPI");
   const [activeFilter, setActiveFilter] = useState("Todos");
+  const [messageReported, setMessageReported] = useState("");
 
   // <dialog> nativo: abre como pop-up, fecha com Esc e bloqueia o fundo
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const ReportRef = useRef<HTMLDialogElement>(null);
 
-  function openPopup() {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    delete dialog.dataset.closing;
-    dialog.showModal();
+  function openPopup(popup:string, reportedName:string) {
+    console.log("dwpandowa")
+    if (popup == "denuncia"){
+      setMessageReported(reportedName)
+      setReason("")
+      setReportDetails("")
+      const report_popup = ReportRef.current;
+      if (!report_popup) return;
+      delete report_popup.dataset.closing;
+      report_popup.showModal();
+    } else if (popup == "post"){
+      const dialog = dialogRef.current;
+      console.log(dialog)
+      if (!dialog) return;
+      delete dialog.dataset.closing;
+      dialog.showModal();
+    }
   }
 
-  function closePopup() {
-    const dialog = dialogRef.current;
-    if (!dialog || !dialog.open) return;
-    // anima a saída e só então fecha de verdade
-    dialog.dataset.closing = "true";
-    window.setTimeout(() => {
-      dialog.close();
-      delete dialog.dataset.closing;
-    }, 180);
+  function closePopup(popup:string) {
+    if (popup == "denuncia"){
+      const report_popup = ReportRef.current;
+      if (!report_popup || !report_popup.open) return;
+      // anima a saída e só então fecha de verdade
+      report_popup.dataset.closing = "true";
+      window.setTimeout(() => {
+        report_popup.close();
+        delete report_popup.dataset.closing;
+      }, 180);
+    } else if (popup == "post"){
+      const dialog = dialogRef.current;
+      if (!dialog || !dialog.open) return;
+      // anima a saída e só então fecha de verdade
+      dialog.dataset.closing = "true";
+      window.setTimeout(() => {
+        dialog.close();
+        delete dialog.dataset.closing;
+      }, 180);
+    }
   }
 
   function handlePublish(event: FormEvent<HTMLFormElement>) {
@@ -95,7 +123,7 @@ export default function HomePage() {
     setPosts((current) => [newPost, ...current]);
     setTitle("");
     setContent("");
-    closePopup();
+    closePopup("post");
   }
 
   function toggleLike(id: number) {
@@ -170,6 +198,15 @@ export default function HomePage() {
                     </h3>
                     <p className="home-role">{post.role}</p>
                   </div>
+                  <button className="dotscontainer" onClick={() => {openPopup("denuncia", post.author)}}>
+                    <Image
+                      src="/assets/menu-dots.png"
+                      alt="Botão de denuncias"
+                      width={20}
+                      height={20}
+                      className="dotsimage"
+                    />
+                  </button>
                 </div>
 
                 <span className="home-group-badge">{post.group}</span>
@@ -203,7 +240,7 @@ export default function HomePage() {
       {/* Botão + que abre o pop-up de nova publicação */}
       <button
         type="button"
-        onClick={openPopup}
+        onClick={() => {openPopup("post", "")}}
         aria-label="Criar publicação"
         className="home-fab"
       >
@@ -216,7 +253,7 @@ export default function HomePage() {
         className="home-dialog"
         onClick={(event) => {
           // clicar fora da caixa (no fundo escurecido) fecha o pop-up
-          if (event.target === dialogRef.current) closePopup();
+          if (event.target === dialogRef.current) closePopup("post");
         }}
       >
         <form onSubmit={handlePublish} className="home-form">
@@ -226,8 +263,8 @@ export default function HomePage() {
             Título
             <input
               className="home-input"
-              value={title}
-              onChange={(event) => setTitle(event.target.value)}
+              value={reason}
+              onChange={(event) => setReason(event.target.value)}
               placeholder="Título da publicação"
             />
           </label>
@@ -236,8 +273,8 @@ export default function HomePage() {
             Conteúdo
             <textarea
               className="home-textarea"
-              value={content}
-              onChange={(event) => setContent(event.target.value)}
+              value={reportDetails}
+              onChange={(event) => setReportDetails(event.target.value)}
               rows={4}
               placeholder="O que você gostaria de compartilhar?"
             />
@@ -259,13 +296,61 @@ export default function HomePage() {
           <div className="home-actions">
             <button
               type="button"
-              onClick={closePopup}
+              onClick={() => {closePopup("post")}}
               className="home-btn secondary"
             >
               Cancelar
             </button>
             <button type="submit" className="home-btn primary">
               Publicar
+            </button>
+          </div>
+        </form>
+      </dialog>
+
+      {/* Denuncia */}
+      <dialog
+        ref={ReportRef}
+        className="home-dialog"
+        onClick={(event) => {
+          // clicar fora da caixa (no fundo escurecido) fecha o pop-up
+          if (event.target === ReportRef.current) closePopup("denuncia");
+        }}
+      >
+        <form className="home-form">
+          <h2>Denunciar publicação de {messageReported} </h2>
+
+          <label className="home-label">
+            Motivo da denuncia
+            <input
+              className="home-input"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              placeholder="Ex: Bullying"
+            />
+          </label>
+
+          <label className="home-label">
+            Detalhamento
+            <textarea
+              className="home-textarea"
+              value={content}
+              onChange={(event) => setContent(event.target.value)}
+              rows={4}
+              placeholder="A publicação me ofendeu por conta de..."
+            />
+          </label>
+
+          <div className="home-actions">
+            <button
+              type="button"
+              onClick={() => {closePopup("denuncia")}}
+              className="home-btn secondary"
+            >
+              Cancelar
+            </button>
+            <button type="submit" className="home-btn primary" onClick={() => {closePopup("denuncia")}}>
+              Enviar
             </button>
           </div>
         </form>
