@@ -2,39 +2,105 @@
     --color-text: white;
 
 }
-
-#post {
-    width: 400px;
-    height: 500px;
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    
-    
-    color: white;
-    flex: 0 1 auto;
+.turma-post {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  overflow-wrap: anywhere;
 }
 
-#post > img {
-    width: inherit;
-    height: inherit;
+.turma-post-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-
-#post:hover {
-    cursor: pointer;
+.turma-pin {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--primary-softer);
+  border: 1px solid #bbf7d0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-
-
-#postExpandido {
-    width: 800px;
-    height: 400px;
-    align-self: center;
-    justify-self: center;
+.turma-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+}
+.turma-avatar.teacher {
+  background: var(--indigo);
 }
 
-#post-descricao{
-    resize: none;
-    height: auto;
-    
+.turma-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.turma-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.turma-role {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.turma-post-title {
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.turma-post-text {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.turma-post-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.turma-like {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.turma-like:hover {
+  background: #f4f7f9;
+}
+.turma-like.liked {
+  background: var(--primary-soft);
+  border-color: #bbf7d0;
+  color: var(--primary);
 }

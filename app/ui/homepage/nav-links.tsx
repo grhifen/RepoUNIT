@@ -9,7 +9,7 @@ const links = [
   { name: 'Perfil', href: '/perfil', icon: UserIcon },
   { name: 'Contatos', href: '/contatos', icon: ChatBubbleLeftIcon },
   { name: 'Avisos', href: '/homepage', icon: BellIcon },
-  { name: 'Minha Turma', href: '/homepage', icon: UserGroupIcon },
+  { name: 'Minha Turma', href: '/perfil-turma', icon: UserGroupIcon },
 ];
 
 export default function NavLinks() {

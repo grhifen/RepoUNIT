@@ -1,75 +1,68 @@
 "use client"
-import Image from "next/image";
 import { useState } from "react";
+import "./post.css"
 
-interface post {
+type Post = {
   id: number;
-  imagens: string[];
-  curtidas: number;
-  descricao: string;
-  authorID: number;
   author: string;
-}
+  role: string;
+  title: string;
+  content: string;
+  likes: number;
+  liked: boolean;
+  pinned?: boolean;
+};
 
-export default function Post({ post }: { post: post }) {
+export default function Post({ post, setPosts }: { post: Post,setPosts: Function}) {
+  const [isTeacher, setIsTeacher] = useState(true);
   const [curtido, setCurtido] = useState(false);
   const [indice, setIndice] = useState(0);
   const [erro, setErro] = useState(false);
 
-  const total = post.imagens.length;
-  const curtidas = post.curtidas + (curtido ? 1 : 0);
+  function toggleLike(id: number) {
+    setPosts((current) =>
+      current.map((post) =>
+        post.id === id
+          ? {
+            ...post,
+            liked: !post.liked,
+            likes: post.likes + (post.liked ? -1 : 1),
+          }
+          : post
+      )
+    );
+  }
 
   return (
-    <article className="post">
-      <header className="post-topo">
-        <Image className="post-avatar" src="/Perfil/image.png" alt="" width={34} height={34} />
-        <span className="post-autor">{post.author}</span>
-      </header>
-
-      <div className="post-midia">
-        {!erro && (
-          <Image
-            src={post.imagens[indice]}
-            alt={`Post de ${post.author}`}
-            fill
-            sizes="470px"
-            onError={() => setErro(true)}
-            onDoubleClick={() => setCurtido(!curtido)}
-          />
-        )}
-        {total > 1 && (
-          <>
-            {indice > 0 && (
-              <button className="post-nav anterior" aria-label="Imagem anterior"
-                onClick={() => setIndice(indice - 1)}>‹</button>
-            )}
-            {indice < total - 1 && (
-              <button className="post-nav proximo" aria-label="Próxima imagem"
-                onClick={() => setIndice(indice + 1)}>›</button>
-            )}
-            <div className="post-pontos">
-              {post.imagens.map((_, i) => <i key={i} className={i === indice ? "ativo" : ""} />)}
-            </div>
-          </>
-        )}
+    <article className="turma-post">
+      <div className="turma-post-top">
+        <div className={`turma-avatar ${isTeacher ? "teacher" : ""}`} aria-hidden="true">
+          {post.author.slice(0, 2)}
+        </div>
+        <div>
+          <h3 className="turma-author">
+            {post.author}
+            {isTeacher && <span className="turma-badge">Docente</span>}
+          </h3>
+          <p className="turma-role">{post.role}</p>
+        </div>
+        {post.pinned && <span className="turma-pin">Fixado</span>}
       </div>
 
-      <div className="post-acoes">
+      <h4 className="turma-post-title">{post.title}</h4>
+      <p className="turma-post-text">{post.content}</p>
+
+      <div className="turma-post-footer">
         <button
-          className={`acao ${curtido ? "curtido" : ""}`}
-          aria-label={curtido ? "Descurtir" : "Curtir"}
-          aria-pressed={curtido}
-          onClick={() => setCurtido(!curtido)}
+          type="button"
+          onClick={() => toggleLike(post.id)}
+          aria-pressed={post.liked}
+          className={`turma-like ${post.liked ? "liked" : ""}`}
         >
-          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.7 1.1 5.6 3.2 1.9-2.1 3.6-3.2 5.6-3.2 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z" /></svg>
-        </button>
-        <button className="acao" aria-label="Comentar">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z" /></svg>
+          {post.liked ? "♥" : "♡"} {post.likes}{" "}
+          {post.likes === 1 ? "curtida" : "curtidas"}
         </button>
       </div>
-
-      <p className="post-curtidas">{curtidas} {curtidas === 1 ? "curtida" : "curtidas"}</p>
-      <p className="post-legenda"><b>{post.author}</b>{post.descricao}</p>
     </article>
   );
 }

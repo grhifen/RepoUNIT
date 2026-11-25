@@ -1,0 +1,543 @@
+#turma-page {
+  --primary: #129b49;
+  --primary-hover: #0f873f;
+  --primary-soft: #dcfce7;
+  --primary-softer: #f0fdf4;
+  --dark: #1e293b;
+  --surface: #ffffff;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --line: #cbd5e1;
+  --indigo: #4f46e5;
+
+  min-height: 100vh;
+  padding: 24px 16px 110px;
+  background: #f4f7f9;
+  color: var(--dark);
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+#turma-page *,
+#turma-page *::before,
+#turma-page *::after {
+  box-sizing: border-box;
+}
+
+#turma-page h1,
+#turma-page h2,
+#turma-page h3,
+#turma-page h4,
+#turma-page p,
+#turma-page dl,
+#turma-page dd,
+#turma-page ul {
+  margin: 0;
+  padding: 0;
+}
+
+.turma-shell {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- botões ---------- */
+.turma-btn {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.turma-btn.small {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.turma-btn.primary {
+  background: var(--primary);
+  color: var(--surface);
+}
+.turma-btn.primary:hover {
+  background: var(--primary-hover);
+}
+.turma-btn.secondary {
+  background: #f1f5f9;
+  color: var(--dark);
+}
+.turma-btn.secondary:hover {
+  background: var(--border);
+}
+.turma-btn.ghost {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--dark);
+}
+.turma-btn.ghost:hover {
+  background: var(--primary-softer);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+#turma-page button:focus-visible,
+#turma-page a:focus-visible,
+#turma-page input:focus-visible,
+#turma-page textarea:focus-visible {
+  outline: 3px solid rgba(18, 155, 73, 0.4);
+  outline-offset: 2px;
+}
+
+/* ---------- cabeçalho da turma ---------- */
+.turma-hero {
+  padding: 22px 26px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.turma-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.turma-back {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+.turma-back:hover {
+  background: var(--primary-softer);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.turma-identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.turma-emblem {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.turma-identity h1 {
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+
+.turma-meta {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.turma-desc {
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.turma-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--border);
+}
+.turma-stats div {
+  padding: 12px 16px;
+  background: var(--primary-softer);
+}
+.turma-stats dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.turma-stats dd {
+  margin-top: 2px;
+  color: var(--dark);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ---------- abas ---------- */
+.turma-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.turma-tab {
+  flex-shrink: 0;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.turma-tab:hover {
+  background: var(--primary-softer);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.turma-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+}
+
+/* ---------- feed ---------- */
+.turma-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.turma-post {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  overflow-wrap: anywhere;
+}
+
+.turma-post-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.turma-pin {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--primary-softer);
+  border: 1px solid #bbf7d0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.turma-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+}
+.turma-avatar.teacher {
+  background: var(--indigo);
+}
+
+.turma-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.turma-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.turma-role {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.turma-post-title {
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.turma-post-text {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.turma-post-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.turma-like {
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.turma-like:hover {
+  background: #f4f7f9;
+}
+.turma-like.liked {
+  background: var(--primary-soft);
+  border-color: #bbf7d0;
+  color: var(--primary);
+}
+
+/* ---------- integrantes e materiais ---------- */
+.turma-members {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.turma-members h2 {
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.turma-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.turma-list.single {
+  grid-template-columns: 1fr;
+}
+
+.turma-member,
+.turma-material {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.turma-material .turma-btn {
+  margin-left: auto;
+}
+
+.turma-member-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.turma-filetype {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--primary-softer);
+  border: 1px solid #bbf7d0;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---------- botão + e pop-up ---------- */
+.turma-fab {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 25;
+  width: 56px;
+  height: 56px;
+  padding: 0 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--surface);
+  font-family: inherit;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(18, 155, 73, 0.3);
+  transition: background 0.2s, transform 0.1s;
+}
+.turma-fab:hover {
+  background: var(--primary-hover);
+}
+.turma-fab:active {
+  transform: scale(0.93);
+}
+
+.turma-dialog {
+  width: calc(100% - 40px);
+  max-width: 480px;
+  max-height: 88vh;
+  margin: auto;
+  padding: 25px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #1e293b;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: 0 10px 40px rgba(15, 23, 42, 0.3);
+  overflow: auto;
+}
+.turma-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+.turma-dialog[open] {
+  animation: turma-in 0.25s ease-out;
+}
+@keyframes turma-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+.turma-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.turma-form h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.turma-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.turma-input,
+.turma-textarea {
+  width: 100%;
+  padding: 0 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+.turma-input {
+  height: 45px;
+}
+.turma-textarea {
+  min-height: 110px;
+  padding: 12px 15px;
+  resize: vertical;
+}
+.turma-input::placeholder,
+.turma-textarea::placeholder {
+  color: #94a3b8;
+}
+.turma-input:focus,
+.turma-textarea:focus {
+  border-color: #129b49;
+  box-shadow: 0 0 0 3px rgba(18, 155, 73, 0.14);
+}
+
+.turma-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
+  #turma-page {
+    padding: 12px 12px 100px;
+  }
+  .turma-hero {
+    padding: 16px;
+  }
+  .turma-emblem {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    font-size: 24px;
+  }
+  .turma-identity h1 {
+    font-size: 22px;
+  }
+  .turma-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .turma-list {
+    grid-template-columns: 1fr;
+  }
+  .turma-fab {
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #turma-page * {
+    transition: none !important;
+  }
+  .turma-dialog[open] {
+    animation: none;
+  }
+}
