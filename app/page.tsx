@@ -2,7 +2,7 @@ import './style.css'
 
 export default function Home() {
   return (
-<body>
+<>
     <div className="login-container">
         <div className="login-content">
             <span className="portal-brand">Portal Exemplo</span>
@@ -34,9 +34,9 @@ export default function Home() {
             </div>
         </div>
         <div className="login-image">
-          <img src="/assets/image1.jpg" alt="Fachada da Instituição" fill={true}/>
+          <img src="/assets/image1.jpg" alt="Fachada da Instituição" fill="true"/>
         </div>
     </div>
-</body>
+</>
   );
 }

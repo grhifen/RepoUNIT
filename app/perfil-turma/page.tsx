@@ -151,9 +151,6 @@ export default function PerfilTurma() {
         {/* ---------- cabeçalho da turma ---------- */}
         <header className="turma-hero">
           <div className="turma-hero-top">
-            <Link href="/" className="turma-back">
-              Voltar ao início
-            </Link>
             <button type="button" className="turma-btn ghost" onClick={() => { openPopup(editarREF) }}>
               Editar turma
             </button>

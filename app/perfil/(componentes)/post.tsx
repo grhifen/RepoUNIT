@@ -14,14 +14,14 @@ type Post = {
 };
 
 export default function Post({ post, setPosts }: { post: Post,setPosts: Function}) {
-  const [isTeacher, setIsTeacher] = useState(true);
+  const [isTeacher, setIsTeacher] = useState(false);
   const [curtido, setCurtido] = useState(false);
   const [indice, setIndice] = useState(0);
   const [erro, setErro] = useState(false);
 
   function toggleLike(id: number) {
-    setPosts((current) =>
-      current.map((post) =>
+    setPosts((current: any) =>
+      current.map((post: any) =>
         post.id === id
           ? {
             ...post,

@@ -13,7 +13,7 @@ type Post = {
   liked: boolean;
 };
 
-export default function Post({ post }: { post: post }) {
+export default function Post({ post }: { post: Post }) {
   const [isTeacher, setIsTeacher] = useState(true);
   const [curtido, setCurtido] = useState(false);
   const [indice, setIndice] = useState(0);
@@ -26,7 +26,7 @@ export default function Post({ post }: { post: post }) {
     <article key={post.id} className="home-post">
       <div className="home-post-top">
         <div
-          className={`home-avatar ${isTeacher ? "teacher" : ""}`}
+          className={`home-avatar ${post.role.slice(0,10) === "Professora" ? "teacher" : ""}`}
           aria-hidden="true"
         >
           {post.author.slice(0, 2).toUpperCase()}

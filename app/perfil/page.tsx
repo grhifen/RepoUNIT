@@ -9,7 +9,7 @@ import { Ref, RefObject, useRef, useState } from "react";
 import Link from "next/link";
 
 
-type post = {
+type Post = {
   id: number;
   author: string;
   role: string;
@@ -21,7 +21,7 @@ type post = {
   liked: boolean;
 };
 
-const posts_exemplo: post[] = [
+const posts_exemplo: Post[] = [
   {
     id: 1,
     author: "Helena Vasconcelos",
@@ -65,8 +65,6 @@ export default function Perfil() {
   const [author, setAuthor] = useState<string>("Lucas Mendes");
   const [descricao, setDescricao] = useState<string>("");
   const [posts, setPosts] = useState<post[]>(posts_exemplo);
-  const router = useRouter();
-
   const adicionarPost = (post: post): void => {
     setPosts(...posts, post);
   }
@@ -108,9 +106,9 @@ export default function Perfil() {
 
     if (!title.trim() || !content.trim()) return;
 
-    const newPost: post = {
+    const newPost: Post = {
       id: Date.now(),
-      author: "Lucas Mendes",
+      author: author,
       role: "Aluno · 3º Ano A",
       title: title.trim(),
       images: [""],
@@ -128,7 +126,7 @@ export default function Perfil() {
 
   
 
-  const postsPerfil = posts.filter((post) => { return post.author === "Lucas Mendes" })
+  const postsPerfil = posts.filter((post) => { return post.author === author })
 
   const filteredPosts =
     activeFilter === "Todos"
@@ -141,11 +139,8 @@ export default function Perfil() {
       <div className="turma-shell">
         <header className="turma-hero">
           <div className="turma-hero-top">
-            <Link href="/" className="turma-back">
-              Voltar ao início
-            </Link>
             <button type="button" className="turma-btn ghost" onClick={() => { openPopup(editarREF) }}>
-              Editar turma
+              Editar Perfil
             </button>
           </div>
 
@@ -273,7 +268,7 @@ export default function Perfil() {
           </div>
         </form>
       </dialog>
-      <EditarPerfil editarREF={editarREF} author={author} setAuthor={setAuthor} descricao={descricao} setDescricao={setDescricao} />
+      <EditarPerfil editarREF={editarREF} author={author} setAuthor={setAuthor} descricao={descricao} setDescricao={setDescricao} posts={posts} setPosts={setPosts}/>
     </main>
   );
 }
