@@ -144,7 +144,7 @@ export default function Perfil() {
             </div>
             <div>
               <h1>{author}</h1>
-              <p className="turma-meta">Mãe do Lucas Mendes</p>
+              <p className="turma-meta">Pai do Lucas Mendes</p>
             </div>
           </div>
 

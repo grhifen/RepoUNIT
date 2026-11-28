@@ -19,13 +19,13 @@ export default function Home() {
                     <span>Sou Aluno</span>
                 </button>
 		</a>
-		<a href="/homepage">
+		<a href="/homepage-responsavel">
                 <button className="profile-btn">
                     <span className="icon">👥</span>
                     <span>Sou Responsável</span>
                 </button>
 		</a>
-		<a href="/homepage">
+		<a href="/homepage-professor">
                 <button className="profile-btn">
                     <span className="icon">👔</span>
                     <span>Sou Funcionário</span>

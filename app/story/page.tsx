@@ -10,7 +10,7 @@ const [storyAtual, setStoryAtual] = useState(0);
 
 // trocar depois por uma constante de verdade
 const usuario = {
-    nome: "Gustavo",
+    nome: "Lucas",
     foto: "/Perfil/image.png",
     stories: [
         "/storyimg/img01.jpeg",

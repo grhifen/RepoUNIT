@@ -1,12 +1,13 @@
 "use client"
 import Image from "next/image";
+import Link from "next/link";
 import "./perfil.css"
 import Post from "./(componentes)/post"
 import AdicionarPost from "./(componentes)/adicionarpost"
 import EditarPerfil from "./(componentes)/EditarPerfil";
 import { useRouter } from "next/navigation"
 import { Ref, RefObject, useRef, useState } from "react";
-import Link from "next/link";
+
 
 
 type Post = {
@@ -145,9 +146,11 @@ export default function Perfil() {
           </div>
 
           <div className="turma-identity">
+            <Link href="/story">
             <div className="turma-emblem" aria-hidden="true">
               {author.slice(0, 2).toUpperCase()}
             </div>
+            </Link>
             <div>
               <h1>{author}</h1>
               <p className="turma-meta">Aluno 3° Ano</p>
