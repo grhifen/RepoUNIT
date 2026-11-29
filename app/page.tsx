@@ -1,4 +1,5 @@
 import './style.css'
+import Image from 'next/image'
 
 export default function Home() {
   return (
@@ -33,8 +34,8 @@ export default function Home() {
 		</a>
             </div>
         </div>
-        <div className="login-image">
-          <img src="/assets/image1.jpg" alt="Fachada da Instituição" fill="true"/>
+        <div className="login-image ">
+          <img src="/assets/image1.jpg" alt="Fachada da Instituição"/>
         </div>
     </div>
 </>
