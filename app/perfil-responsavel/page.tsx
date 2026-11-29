@@ -1,12 +1,8 @@
 "use client"
-import Image from "next/image";
 import "./perfil.css"
 import Post from "./(componentes)/post"
-import AdicionarPost from "./(componentes)/adicionarpost"
 import EditarPerfil from "./(componentes)/EditarPerfil";
-import { useRouter } from "next/navigation"
 import { Ref, RefObject, useRef, useState } from "react";
-import Link from "next/link";
 
 
 type Post = {
@@ -63,11 +59,7 @@ export default function Perfil() {
   const [author, setAuthor] = useState<string>("José Alencar");
   const [authorFilho, setAuthorFilho] = useState<string>("Lucas Mendes");
   const [descricao, setDescricao] = useState<string>("");
-  const [posts, setPosts] = useState<post[]>(posts_exemplo);
-  const adicionarPost = (post: post): void => {
-    setPosts(...posts, post);
-  }
-
+  const [posts, setPosts] = useState<Post[]>(posts_exemplo);
 
 
 

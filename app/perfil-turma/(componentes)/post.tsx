@@ -19,8 +19,6 @@ export default function Post({ post }: { post: Post }) {
   const [indice, setIndice] = useState(0);
   const [erro, setErro] = useState(false);
 
-  const total = post.imagens?.length;
-  const curtidas = post.curtidas + (curtido ? 1 : 0);
 
   return (
     <article key={post.id} className="home-post">

@@ -108,8 +108,8 @@ export default function PerfilTurma() {
 
     const novo: Post = {
       id: Date.now(),
-      author: "Vitor Leal",
-      role: "Representante · 3º Ano A",
+      author: "Helena Vasconcelos",
+      role: "Professora · 3º Ano A",
       title: title.trim(),
       content: content.trim(),
       likes: 0,
