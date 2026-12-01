@@ -150,11 +150,6 @@ export default function PerfilTurma() {
       <div className="turma-shell">
         {/* ---------- cabeçalho da turma ---------- */}
         <header className="turma-hero">
-          <div className="turma-hero-top">
-            <button type="button" className="turma-btn ghost" onClick={() => { openPopup(editarREF) }}>
-              Editar turma
-            </button>
-          </div>
 
           <div className="turma-identity">
             <div className="turma-emblem" aria-hidden="true">
@@ -172,7 +167,6 @@ export default function PerfilTurma() {
 
 
         </header>
-        <EditarTurma editarREF={editarREF} turma={turma} setTurma={setTurma}  descricao={descricao} setDescricao={setDescricao}></EditarTurma>
         {/* ---------- abas ---------- */}
         <div className="turma-tabs" role="tablist" aria-label="Seções da turma">
           {TABS.map((t) => (

@@ -90,7 +90,7 @@ export default function EditarPerfil({ editarREF, author, setAuthor, descricao, 
               Cancelar
             </button>
             <button type="submit" onClick={editarPerfil} className="home-btn primary">
-              Publicar
+              editar
             </button>
           </div>
         </form>

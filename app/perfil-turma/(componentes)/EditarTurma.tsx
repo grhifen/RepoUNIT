@@ -64,7 +64,7 @@ export default function EditarPerfil( { editarREF, turma, setTurma, descricao, s
                 Cancelar
               </button>
               <button type="button" onClick={() => {setTurma(turmaInput); setDescricao(descricaoInput)}}className="home-btn primary">
-                Publicar
+                editar
               </button>
             </div>
           </form>
