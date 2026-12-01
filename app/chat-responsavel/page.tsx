@@ -1,5 +1,6 @@
 "use client";
 import "./chat.css";
+import Denuncias from "@/componentes/denuncias";
 
 import {
   useEffect,
@@ -51,6 +52,12 @@ export default function ChatPage() {
   // Referências
   const fileInputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  // Controles do Pop up
+  const ReportRef = useRef<HTMLDialogElement>(null);
+  const [reportDetails, setReportDetails] = useState("");
+  const [messageReported, setMessageReported] = useState("");
+  const [reason, setReason] = useState("");
 
   // Recuperar conversa recebida pela URL
   useEffect(() => {
@@ -165,11 +172,21 @@ export default function ChatPage() {
   };
 
   // Denunciar mensagem recebida
-  const reportMessage = (keymessage: React.MouseEvent<HTMLDivElement>) => {
-    const params = new URLSearchParams(window.location.search);
+
+  function openPopup(reportedName:string) {
+    setMessageReported(reportedName)
+    setReason("")
+    setReportDetails("")
+    const report_popup = ReportRef.current;
+    if (!report_popup) return;
+    delete report_popup.dataset.closing;
+    report_popup.showModal();
+  }
+
+  const reportMessage = (keymessage: React.MouseEvent<HTMLDivElement>, messagesender:string) => {
     const keymessagevalue = keymessage.currentTarget.classList.value
     if (keymessagevalue == "message-bubble received"){
-      router.push(`/denuncia?reportedname=${params.get("name")?.replace(" ", "+")}`)
+      openPopup(messagesender)
     }
   }
 
@@ -223,7 +240,7 @@ export default function ChatPage() {
                         className={`message-bubble ${
                           isSent ? "sent" : "received"
                         }`}
-                        onClick={reportMessage}
+                        onClick={(self) => reportMessage(self, selectedTeam?.TeamName || "Conversa")}
                       >
 
                         {!isSent && (
@@ -328,6 +345,15 @@ export default function ChatPage() {
               Selecione uma conversa na página de contatos.
             </div>
           )}
+
+          <Denuncias
+            ReportRef={ReportRef}
+            reportDetails={reportDetails}
+            messageReported={messageReported}
+            reason={reason}
+            setReason={setReason}
+            setReportDetails={setReportDetails}
+          />
 
         </main>
 
