@@ -84,7 +84,7 @@ export default function ContatosPage() {
       name: conversation.name,
     });
 
-    router.push(`/chat?${params.toString()}`);
+    router.push(`/chat-responsavel?${params.toString()}`);
   }
 
   return (

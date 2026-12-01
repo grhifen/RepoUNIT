@@ -83,7 +83,7 @@ export default function ContatosPage() {
       type: conversation.type,
       name: conversation.name,
     });
-
+    
     router.push(`/chat?${params.toString()}`);
   }
 
