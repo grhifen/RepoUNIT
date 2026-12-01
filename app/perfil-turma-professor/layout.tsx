@@ -1,4 +1,4 @@
-import SideNav from '@/app/ui/homepage-professor/sidenav';
+import SideNav from '@/app/ui/perfil-turma-professor/sidenav';
  
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

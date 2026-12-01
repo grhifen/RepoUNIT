@@ -8,9 +8,9 @@ import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 
 const links = [
-  { name: 'Home', href: '/homepage', icon: HomeIcon },
+  { name: 'Home', href: '/homepage-responsavel', icon: HomeIcon },
   { name: 'Perfil', href: '/perfil-responsavel', icon: UserIcon },
-  { name: 'Contatos', href: '/contatos', icon: ChatBubbleLeftIcon },
+  { name: 'Contatos', href: '/contatos-responsavel', icon: ChatBubbleLeftIcon },
 ];
 
 export default function NavLinks() {

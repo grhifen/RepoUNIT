@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+}
+
+.contacts-page {
+  --page-background: #F4F7F9;
+  --surface: #FFFFFF;
+  --text: #1E293B;
+  --primary: #129B49;
+  --primary-soft: #DCFCE7;
+  --muted: #64748B;
+  --border: #E2E8F0;
+
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: var(--page-background);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
+
+.contacts-container {
+  width: 100%;
+  max-width: 900px;
+  min-height: 650px;
+  padding: 30px;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(15, 23, 42, 0.07);
+}
+
+/* CABEÇALHO */
+
+.contacts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.contacts-header h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: var(--text);
+}
+
+.contacts-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contacts-total {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* PESQUISA */
+
+.contacts-search {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  margin-bottom: 22px;
+  border: 1px solid #CBD5E1;
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.search-icon {
+  font-size: 25px;
+  color: var(--muted);
+}
+
+.contacts-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.contacts-search input::placeholder {
+  color: #94A3B8;
+}
+
+.clear-search {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* FILTROS */
+
+.contacts-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-button {
+  padding: 12px 18px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-button:hover {
+  color: var(--primary);
+}
+
+.filter-button.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* LISTA DE CONTATOS */
+
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item {
+  width: 100%;
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.contact-item:hover {
+  background: var(--page-background);
+}
+
+.contact-avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--surface);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-info h2 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.contact-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.contact-type {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 11px;
+}
+
+.contact-arrow {
+  color: #94A3B8;
+  font-size: 25px;
+}
+
+/* RESULTADO VAZIO */
+
+.contacts-empty {
+  padding: 70px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.contacts-empty span {
+  font-size: 35px;
+}
+
+.contacts-empty h2 {
+  margin: 15px 0 8px;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.contacts-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+  .contacts-page {
+    padding: 15px;
+  }
+
+  .contacts-container {
+    padding: 20px 15px;
+  }
+
+  .contacts-header h1 {
+    font-size: 22px;
+  }
+
+  .contacts-header {
+    align-items: flex-start;
+  }
+
+  .contact-item {
+    gap: 10px;
+    padding: 13px 5px;
+  }
+
+  .contact-type {
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+
+  .filter-button {
+    padding: 12px;
+    font-size: 13px;
+  }
+}

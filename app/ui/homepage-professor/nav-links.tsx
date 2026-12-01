@@ -10,7 +10,7 @@ import clsx from 'clsx';
 const links = [
   { name: 'Home', href: '/homepage-professor', icon: HomeIcon },
   { name: 'Perfil', href: '/perfil-professor', icon: UserIcon },
-  { name: 'Contatos', href: '/contatos', icon: ChatBubbleLeftIcon },
+  { name: 'Contatos', href: '/contatos-professor', icon: ChatBubbleLeftIcon },
   { name: 'Minha Turma', href: '/perfil-turma-professor', icon: UserGroupIcon },
 ];
 
