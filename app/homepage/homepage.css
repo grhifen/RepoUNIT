@@ -71,7 +71,7 @@
   font-size: 12px;
 }
 
-.home-back-btn {
+.home-poll-btn {
   padding: 11px 16px;
   border: 1px solid #CBD5E1;
   border-radius: 8px;
@@ -85,7 +85,7 @@
   white-space: nowrap;
 }
 
-.home-back-btn:hover {
+.home-poll-btn:hover {
   background: var(--primary-softer);
   border-color: var(--primary);
   color: var(--primary);

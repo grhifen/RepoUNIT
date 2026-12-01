@@ -154,8 +154,8 @@ export default function HomePage() {
             <span>Comunidade Escolar</span>
           </div>
 
-          <Link href="/" className="home-back-btn">
-            Voltar ao início
+          <Link href="/questionario" className="home-poll-btn">
+            Fazer Questionário
           </Link>
         </header>
 
