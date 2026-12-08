@@ -1,19 +1,24 @@
 <h1 align="center">
-Squad 40 UNIT Project
+Squad 40 Student Project
 </h1>
 
 <h3 align="center">
-This repo is for a university student project done at UNIT under the company ZenixCode, it's a student social media website.
+This repo is for a university student project done at UNIT under the company ZenixCode, as a group named Squad 40, overseen by the student mentor @Wertheins, it's a front-end for a student social media website.
 </h3>
 
 
+## Como acessar:
+
+#### Para acessar o front-end, simplesmente clique neste link ou copie e cole em seu navegador:
+https://residencia-1-riseup-squad40.vercel.app
 
 
-## Nota para os membros do grupo e mentor:
+#### Como acessar o código:
 
-Antes de mexer no código, instale as dependências com o seguinte em seu CMD ou terminal:
+Simplesmente clique no botão verde dizendo <>Code lá em cima e clique em download zip ou clone-o em seu bash.
 
-(Certifique-se que está digitando o comando no local do seu arquivo do repositório digitando cd (caminhodeficheiro))
+Antes de mexer no código, para evitar erros, instale as dependências com o seguinte em seu CMD ou terminal:
+(Certifique-se que está digitando o comando no local do seu arquivo do repositório digitando cd \caminhodeficheiro, Ex: cd downloads\RepoUNIT)
 
 ```bash
 npm i
@@ -31,11 +36,3 @@ npm run dev
 
 Após isso, digite http://localhost:3000/ no seu browser.
 Para parar o hosting, simplesmente aperte Ctrl+C no seu CMD/Terminal/Bash.
-
-## Onde adiciono minha página?
-
-Vá em app, e lá estarão os arquivos das páginas para que você coloque seu page.tsx ou layout.tsx.
-
-## Como baixo esse código?
-
-Simplesmente clique no botão verde dizendo <>Code lá em cima e clique em download zip ou clone-o em seu bash.
